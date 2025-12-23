@@ -64,7 +64,6 @@ Python, PyTorch, Unet, YOLOv11, SAM, Florence-2, LIME, Gym-DSSAT, CropGym, Unity
 
 - Graduation Project
 - Supervised by **Dr. Mohammad Alshboul**  
-- Basis for ongoing research on LLM–RL systems in agriculture and plant disease identification
 - Developed at **Jordan University of Science and Technology** and was funded by the King Abdullah II Fund for Development (KAFD) in collaboration with the Jordan Design and Development Bureau (JODDB) under the Research and Innovation Support Program (RISP).
 
 
