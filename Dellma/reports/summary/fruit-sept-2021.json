@@ -1,0 +1,19 @@
+{
+    "summary": "the usda report indicates a general increase in u.s. production of major noncitrus fruits for 2021, with apples, grapes, peaches, cranberries, and sweet and tart cherries seeing a rise in production, while pear production is forecasted to decline. the impact of extreme weather events and california's ongoing drought on crop yields is uncertain. fruit and tree nut grower price indices remain high, with fluctuations throughout 2021. the consumer price index for fresh fruit also increased, suggesting higher retail prices. the northwest heat dome has introduced production uncertainty, particularly for tree fruits. the u.s. citrus season ended with declines in all commodities except california tangerines, and citrus prices are higher. tree nut supplies are forecasted to be down from the previous year's record, with smaller almond and walnut crops expected to increase grower prices. factors such as weather conditions, supply chain issues, and demand are influencing the market.",
+    "Irrigate": {
+        "summary": "Proper irrigation is critical for maize growth, especially during key developmental stages like tasseling and grain filling. Inadequate water supply during these periods can significantly reduce yield. Due to recent high temperatures and irregular rainfall patterns, ensuring a consistent water supply is vital to maintaining soil moisture and avoiding plant stress. Drought conditions in some regions have already started to affect early vegetative growth, making timely irrigation even more essential.",
+        "yield": "+15% yield increase if irrigated during critical stages",
+        "price": "908 $ / TON"  
+    },
+    "Fertilize": {
+        "summary": "Nitrogen is the most critical nutrient for maize growth, particularly during the V6 (six-leaf) to R1 (silking) stages. Soil tests in several regions have shown moderate nitrogen depletion, indicating a need for supplemental fertilization. Proper timing and dosage of nitrogen application can significantly boost biomass and kernel development, while overuse can lead to leaching and increased input costs.",
+        "yield": "+20% yield increase with optimal nitrogen application",
+        "price":  "2,430 $ / TON"
+    },
+    "factors": [
+        "extreme weather events and climate conditions",
+        "supply chain disruptions and shipping challenges",
+        "domestic and international demand for produce",
+        "pest and disease pressures"
+    ]
+}
