@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TomatoGPT - Smart Crop Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="icon" href="/static/img/favicon.ico">
+    <!-- Chart.js library with enhanced animation plugin - Make sure this is loaded before any custom scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <!-- HTML2PDF for report generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="/static/img/logo.png" alt="TomatoGPT Logo" class="logo">
+                <h1>FloraBOT</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active" data-tab="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li data-tab="recommendations">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Recommendations</span>
+                    </li>
+                    <li data-tab="simulation">
+                        <i class="fas fa-play"></i>
+                        <span>Simulation</span>
+                    </li>
+                    <li data-tab="results">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Results</span>
+                    </li>
+                    <li data-tab="help">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <small>&copy; 2025 FloraBOT</small>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="current-date">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date-display">April 16, 2025</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="session-info">
+                        <span>Session: </span>
+                        <span id="session-id">Not Started</span>
+                    </div>
+                    <button id="new-session-btn" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> New Season
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard">
+                <div class="dashboard-header">
+                    <h2>Tomato Management Dashboard</h2>
+                    <p>Welcome to your smart tomato management system. Get data-driven recommendations and simulations to optimize your tomato crop production.</p>
+                </div>
+
+                <div class="dashboard-cards">
+                    <div class="card" id="setup-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-seedling"></i> Season Setup</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <p>Start a new growing season by setting your planting date.</p>
+                            <div class="form-group-sm">
+                                <label for="planting-date">Planting Date:</label>
+                                <input type="date" id="planting-date" class="form-control form-control-sm form-control-modern" value="">
+                            </div>
+                            <button id="start-season-btn" class="btn btn-success btn-sm">Start Season</button>
+                        </div>
+                    </div>
+
+                    <div class="card" id="current-state-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-leaf"></i> Current Crop State</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <div class="state-indicator">
+                                <div class="indicator-label">Growth Stage:</div>
+                                <div class="indicator-value"><span id="growth-stage">0.0</span></div>
+                                <div class="indicator-progress">
+                                    <div class="progress-bar" id="growth-stage-bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="state-grid">
+                                <div class="state-item">
+                                    <div class="state-label">Fruit Weight:</div>
+                                    <div class="state-value"><span id="fruit-weight">0.0</span> g/m²</div>
+                                </div>
+                                <div class="state-item">
+                                    <div class="state-label">Biomass:</div>
+                                    <div class="state-value"><span id="biomass">0.0</span> g/m²</div>
+                                </div>
+                                <div class="state-item">
+                                    <div class="state-label">Soil Nitrogen:</div>
+                                    <div class="state-value"><span id="soil-n">0.0</span> kg/ha</div>
+                                </div>
+                                <div class="state-item">
+                                    <div class="state-label">Soil Water:</div>
+                                    <div class="state-value"><span id="soil-water">0.0</span> mm</div>
+                                </div>
+                                <div class="state-item">
+                                    <div class="state-label">Water Stress:</div>
+                                    <div class="state-value"><span id="water-stress">0.0</span></div>
+                                </div>
+                                <div class="state-item">
+                                    <div class="state-label">Days Since Planting:</div>
+                                    <div class="state-value"><span id="days-since-planting">0</span> days</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" id="manual-entry-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-edit"></i> Manual Data Entry</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <p>Enter your current crop measurements to get personalized recommendations.</p>
+                            <form id="manual-entry-form" class="compact-form">
+                                <div class="form-group-sm">
+                                    <label for="manual-growth-stage">Growth Stage (0-2):</label>
+                                    <input type="number" id="manual-growth-stage" class="form-control form-control-sm form-control-modern" min="0" max="2" step="0.01">
+                                </div>
+                                <div class="form-group-sm">
+                                    <label for="manual-fruit-weight">Fruit Weight (g/m²):</label>
+                                    <input type="number" id="manual-fruit-weight" class="form-control form-control-sm form-control-modern" min="0" step="0.1">
+                                </div>
+                                <div class="form-group-sm">
+                                    <label for="manual-biomass">Biomass (g/m²):</label>
+                                    <input type="number" id="manual-biomass" class="form-control form-control-sm form-control-modern" min="0" step="0.1">
+                                </div>
+                                <div class="form-group-sm">
+                                    <label for="manual-soil-n">Soil Nitrogen (kg/ha):</label>
+                                    <input type="number" id="manual-soil-n" class="form-control form-control-sm form-control-modern" min="0" step="0.1">
+                                </div>
+                                <div class="form-group-sm">
+                                    <label for="manual-soil-water">Soil Water (mm):</label>
+                                    <input type="number" id="manual-soil-water" class="form-control form-control-sm form-control-modern" min="0" step="0.1">
+                                </div>
+                                <div class="form-group-sm">
+                                    <label for="manual-water-stress">Water Stress (0-1):</label>
+                                    <input type="number" id="manual-water-stress" class="form-control form-control-sm form-control-modern" min="0" max="1" step="0.01">
+                                </div>
+                                <div class="form-group-sm">
+                                    <label for="manual-days-since-planting">Days Since Planting:</label>
+                                    <input type="number" id="manual-days-since-planting" class="form-control form-control-sm form-control-modern" min="0" step="1">
+                                </div>
+                            </form>
+                            <div style="margin-top: var(--spacing-md);">
+                                <button type="submit" form="manual-entry-form" class="btn btn-primary btn-sm">Update Crop State</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" id="quick-actions-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <button id="get-recommendation-btn" class="btn btn-primary btn-sm action-btn" disabled>
+                                <i class="fas fa-lightbulb"></i> Get Recommendations
+                            </button>
+                            <button id="advance-7-days-btn" class="btn btn-info btn-sm action-btn" disabled>
+                                <i class="fas fa-forward"></i> Advance 7 Days
+                            </button>
+                            <button id="run-simulation-btn" class="btn btn-warning btn-sm action-btn" disabled>
+                                <i class="fas fa-play"></i> Run Full Simulation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Charts -->
+                <div class="dashboard-charts">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-area"></i> Growth Progress</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <div id="growth-chart" class="chart-container" style="height: 300px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Tab -->
+            <div class="tab-content" id="recommendations">
+                <div class="recommendations-header">
+                    <h2>AI-Powered Recommendations</h2>
+                    <p>Get optimal fertilization and irrigation recommendations based on your crop's current state.</p>
+                </div>
+
+                <div class="recommendations-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-flask"></i> Fertilizer Recommendation</h3>
+                        </div>
+                        <div class="card-body card-body-compact" id="fertilizer-recommendation">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Get recommendations to see fertilizer guidance</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-tint"></i> Irrigation Recommendation</h3>
+                        </div>
+                        <div class="card-body card-body-compact" id="irrigation-recommendation">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Get recommendations to see irrigation guidance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-panel">
+                    <button id="rec-get-recommendation-btn" class="btn btn-primary btn-sm" disabled>
+                        <i class="fas fa-sync"></i> Refresh Recommendations
+                    </button>
+                    <button id="apply-recommendations-btn" class="btn btn-success btn-sm" disabled>
+                        <i class="fas fa-check"></i> Apply & Advance 7 Days
+                    </button>
+                    <button id="advance-without-btn" class="btn btn-outline-secondary btn-sm" disabled>
+                        <i class="fas fa-forward"></i> Advance Without Inputs
+                    </button>
+                </div>
+            </div>
+
+            <!-- Simulation Tab -->
+            <div class="tab-content" id="simulation">
+                <div class="simulation-header">
+                    <h2>Season Simulation</h2>
+                    <p>Run a complete season simulation to see how your crop will perform under different management strategies.</p>
+                </div>
+
+                <div class="simulation-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cog"></i> Simulation Settings</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <div class="form-group-sm">
+                                <label for="interval-days">Management Interval (days):</label>
+                                <select id="interval-days" class="form-control form-control-sm form-control-modern">
+                                    <option value="7">Weekly (7 days)</option>
+                                    <option value="3">Twice per week (3-4 days)</option>
+                                    <option value="14">Bi-weekly (14 days)</option>
+                                </select>
+                            </div>
+                            <div class="form-check" style="margin: var(--spacing-sm) 0;">
+                                <input type="checkbox" id="apply-recommendations-check" class="form-check-input" checked>
+                                <label for="apply-recommendations-check" class="form-check-label">Apply AI recommendations during simulation</label>
+                            </div>
+                            <button id="start-simulation-btn" class="btn btn-primary btn-sm" disabled>
+                                <i class="fas fa-play"></i> Run Full Season Simulation
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-hourglass-half"></i> Simulation Status</h3>
+                        </div>
+                        <div class="card-body card-body-compact" id="simulation-status">
+                            <div class="status-message">
+                                <i class="fas fa-info-circle"></i>
+                                <p>Configure and start a simulation to see results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="simulation-results" id="simulation-results-container" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-pie"></i> Simulation Results Summary</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <div class="results-grid">
+                                <div class="result-item">
+                                    <div class="result-label">Final Fruit Weight:</div>
+                                    <div class="result-value"><span id="final-fruit-weight">0.0</span> g/m²</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-label">Final Biomass:</div>
+                                    <div class="result-value"><span id="final-biomass">0.0</span> g/m²</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-label">Days to Harvest:</div>
+                                    <div class="result-value"><span id="days-to-harvest">0</span> days</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-label">Total Fertilizer Used:</div>
+                                    <div class="result-value"><span id="total-fertilizer">0.0</span> g/m²</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-label">Total Water Applied:</div>
+                                    <div class="result-value"><span id="total-water">0.0</span> mm</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-label">Nitrogen Efficiency:</div>
+                                    <div class="result-value"><span id="n-efficiency">0.0</span> g/g</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Tab -->
+            <div class="tab-content" id="results">
+                <div class="results-header">
+                    <h2>Season Results & Analytics</h2>
+                    <p>View detailed charts and analysis of your tomato crop performance.</p>
+                </div>
+
+                <div class="results-actions">
+                    <button id="generate-report-btn" class="btn btn-primary btn-sm" disabled>
+                        <i class="fas fa-file-export"></i> Generate Report
+                    </button>
+                    <button id="download-data-btn" class="btn btn-outline-primary btn-sm" disabled>
+                        <i class="fas fa-download"></i> Download Data
+                    </button>
+                </div>
+
+                <!-- Results Charts -->
+                <div class="results-charts">
+                    <div class="chart-row">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-weight"></i> Fruit Weight & Biomass</h3>
+                            </div>
+                            <div class="card-body card-body-compact">
+                                <div id="growth-results-chart" class="chart-container" style="height: 300px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-flask"></i> Fertilizer Applications</h3>
+                            </div>
+                            <div class="card-body card-body-compact">
+                                <div id="fertilizer-chart" class="chart-container" style="height: 300px;"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-tint"></i> Irrigation Applications</h3>
+                            </div>
+                            <div class="card-body card-body-compact">
+                                <div id="irrigation-chart" class="chart-container" style="height: 300px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line"></i> Soil Conditions</h3>
+                            </div>
+                            <div class="card-body card-body-compact">
+                                <div id="soil-chart" class="chart-container" style="height: 300px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Tab -->
+            <div class="tab-content" id="help">
+                <div class="help-header">
+                    <h2>Help & Documentation</h2>
+                    <p>Learn how to use the tomato management system and get the most out of your crops.</p>
+                </div>
+
+                <div class="help-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-book"></i> Quick Start Guide</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <h4>Getting Started</h4>
+                            <ol>
+                                <li>Start a new season by setting your planting date in the Dashboard tab.</li>
+                                <li>View your current crop state in the Dashboard.</li>
+                                <li>Get AI-powered recommendations in the Recommendations tab.</li>
+                                <li>Apply recommendations and advance your crop by 7 days.</li>
+                                <li>Run a full season simulation to see projected results.</li>
+                                <li>Analyze detailed charts and data in the Results tab.</li>
+                            </ol>
+
+                            <h4>Understanding Crop Stages</h4>
+                            <ul>
+                                <li><strong>0.0 - 0.5:</strong> Vegetative growth phase</li>
+                                <li><strong>0.5 - 1.5:</strong> Flowering and fruit development</li>
+                                <li><strong>1.5 - 2.0:</strong> Ripening and maturity</li>
+                            </ul>
+
+                            <h4>Tomato Growing Tips</h4>
+                            <ul>
+                                <li>Early stage (vegetative): Focus on balanced nutrition and consistent watering.</li>
+                                <li>Middle stage (flowering/fruiting): Ensure adequate water and nutrients for maximum yield.</li>
+                                <li>Late stage (ripening): Reduce nitrogen and carefully manage irrigation to improve fruit quality.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-question-circle"></i> FAQ</h3>
+                        </div>
+                        <div class="card-body card-body-compact">
+                            <div class="faq-item">
+                                <div class="faq-question">What model is powering the recommendations?</div>
+                                <div class="faq-answer">
+                                    The system uses a reinforcement learning model trained on tomato growth data to optimize fertilization and irrigation strategies for maximum yield with minimal inputs.
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">How accurate are the simulations?</div>
+                                <div class="faq-answer">
+                                    The simulations are based on the DSSAT crop model, which has been calibrated with real-world tomato growth data. While not perfect, they provide realistic projections under different management strategies.
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">Can I use this for different tomato varieties?</div>
+                                <div class="faq-answer">
+                                    The current version is calibrated for the Floradade variety. Future updates will include support for additional varieties.
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">How do I interpret water stress values?</div>
+                                <div class="faq-answer">
+                                    Water stress ranges from 0 (no stress) to 1 (severe stress). Values below 0.2 are generally acceptable, while values above 0.4 indicate the crop needs irrigation.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="loading-modal" class="modal">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <p id="loading-message">Processing your request...</p>
+        </div>
+    </div>
+
+    <div id="error-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Error</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="error-message">An error occurred.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-sm close-modal">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Season Modal -->
+    <div id="new-season-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-seedling"></i> Start New Season</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Starting a new season will reset all current data. Are you sure you want to continue?</p>
+                <div class="form-group-sm">
+                    <label for="modal-planting-date">Planting Date:</label>
+                    <input type="date" id="modal-planting-date" class="form-control form-control-sm form-control-modern">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary btn-sm close-modal">Cancel</button>
+                <button id="confirm-new-season-btn" class="btn btn-success btn-sm">Start New Season</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="report-modal" class="modal">
+        <div class="modal-content report-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-alt"></i> Season Report</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="report-container">
+                    <!-- Report content will be inserted here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="print-report-btn" class="btn btn-outline-primary btn-sm"><i class="fas fa-print"></i> Print Report</button>
+                <button id="download-report-btn" class="btn btn-primary btn-sm"><i class="fas fa-download"></i> Download PDF</button>
+                <button class="btn btn-outline-secondary btn-sm close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <!-- Main application script with real model data integration -->
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/complete-chart-solution.js"></script>
+
+
+
+    <script>
+        // Ensure the charts are properly displayed when data is available
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listener for when simulation is complete
+            document.addEventListener('chartDataUpdated', function(e) {
+                console.log("Chart data updated event received");
+                
+                // After a short delay to ensure DOM is ready
+                setTimeout(function() {
+                    // Force chart updates on the results tab
+                    const resultsTab = document.getElementById('results');
+                    if (resultsTab && resultsTab.classList.contains('active') && window.chartData) {
+                        console.log("Updating results charts due to chartDataUpdated event");
+                        if (typeof updateResultsCharts === 'function') {
+                            updateResultsCharts(window.chartData);
+                        }
+                    }
+                }, 200);
+            });
+            
+            // Add a helper to check chart visibility periodically
+            let checkCount = 0;
+            function checkChartVisibility() {
+                const resultsTab = document.getElementById('results');
+                if (resultsTab && resultsTab.classList.contains('active')) {
+                    const containers = document.querySelectorAll('.chart-container');
+                    let needsRefresh = false;
+                    
+                    containers.forEach(container => {
+                        const canvas = container.querySelector('canvas');
+                        if (!canvas || canvas.style.display === 'none' || container.innerHTML === '') {
+                            needsRefresh = true;
+                        }
+                    });
+                    
+                    if (needsRefresh && window.chartData) {
+                        console.log("Charts need refresh, forcing update");
+                        if (typeof updateResultsCharts === 'function') {
+                            updateResultsCharts(window.chartData);
+                        }
+                    }
+                }
+                
+                // Check a few times after load
+                checkCount++;
+                if (checkCount < 5) {
+                    setTimeout(checkChartVisibility, 1000);
+                }
+            }
+            
+            // Start periodic checks
+            setTimeout(checkChartVisibility, 2000);
+        });
+    </script>
+<script src="/static/js/simple-chart-solution.js"></script>
+
+
+
+
+</body>
+</html>

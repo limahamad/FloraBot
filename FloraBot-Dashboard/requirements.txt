@@ -1,0 +1,8 @@
+flask==2.3.3
+flask-cors==4.0.0
+jinja2>=3.0.0
+markupsafe>=2.0.0
+numpy==1.24.3
+pandas==2.0.3
+stable-baselines3==2.1.0
+torch==2.0.1

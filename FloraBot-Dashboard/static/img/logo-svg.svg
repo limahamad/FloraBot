@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#2e7d32" />
+  <circle cx="100" cy="100" r="85" fill="#3e8e41" />
+
+  <!-- Tomato shape -->
+  <path d="M100,35 C130,35 160,50 160,100 C160,150 130,165 100,165 C70,165 40,150 40,100 C40,50 70,35 100,35 Z" fill="#e53935" />
+  
+  <!-- Tomato highlights -->
+  <path d="M100,45 C125,45 150,60 150,100 C150,140 125,155 100,155 C75,155 50,140 50,100 C50,60 75,45 100,45 Z" fill="#ef5350" />
+  
+  <!-- Tomato stem -->
+  <path d="M100,35 C105,35 110,30 110,25 C110,20 105,15 100,15 C95,15 90,20 90,25 C90,30 95,35 100,35 Z" fill="#33691e" />
+  
+  <!-- Tomato leaf left -->
+  <path d="M75,40 C60,30 50,35 45,45 C55,40 65,45 75,40 Z" fill="#33691e" />
+  
+  <!-- Tomato leaf right -->
+  <path d="M125,40 C140,30 150,35 155,45 C145,40 135,45 125,40 Z" fill="#33691e" />
+  
+  <!-- Circuit lines to represent AI/technology -->
+  <path d="M60,90 L80,90 L90,100 L80,110 L60,110" stroke="#fff" stroke-width="2" fill="none" />
+  <path d="M140,90 L120,90 L110,100 L120,110 L140,110" stroke="#fff" stroke-width="2" fill="none" />
+  <path d="M85,70 L100,85 L115,70" stroke="#fff" stroke-width="2" fill="none" />
+  <path d="M85,130 L100,115 L115,130" stroke="#fff" stroke-width="2" fill="none" />
+  
+  <!-- Circuit dots -->
+  <circle cx="60" cy="90" r="3" fill="#fff" />
+  <circle cx="60" cy="110" r="3" fill="#fff" />
+  <circle cx="140" cy="90" r="3" fill="#fff" />
+  <circle cx="140" cy="110" r="3" fill="#fff" />
+  <circle cx="85" cy="70" r="3" fill="#fff" />
+  <circle cx="115" cy="70" r="3" fill="#fff" />
+  <circle cx="85" cy="130" r="3" fill="#fff" />
+  <circle cx="115" cy="130" r="3" fill="#fff" />
+  <circle cx="100" cy="100" r="5" fill="#fff" />
+</svg>
