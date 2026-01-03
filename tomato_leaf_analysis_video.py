@@ -297,12 +297,8 @@ def main():
                     conf_cls, pred_idx = torch.max(probs, dim=1)
                 pred_idx = pred_idx.item()
                 pred_conf = conf_cls.item()
-                # disease_label = class_names[pred_idx]
-                disease_label = "Healthy"
-                if (i%50 == 0):
-                    disease_label = "Early Blight"
-
-
+                disease_label = class_names[pred_idx]
+   
                 # --- LIME highlight (on the *original crop size*)
                 if args.skip_lime:
                     highlighted_rgb = crop_rgb
