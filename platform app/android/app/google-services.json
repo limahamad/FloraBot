@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "464411630438",
+    "project_id": "florabot-e043a",
+    "storage_bucket": "florabot-e043a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:464411630438:android:57fb61b3dcd3d31b9ac6a7",
+        "android_client_info": {
+          "package_name": "com.example.florabot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3j_7R1tWyH-nD3FYg0el6gopMusgQPpQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
