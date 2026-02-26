@@ -1,7 +1,7 @@
 # 🌱 FloraBot: Autonomous AI Decision-Support Agricultural Robot
 
 
-<img align="right" src="img1.png" width= "25%" alt="Description of Image"> 
+<img align="right" src="Pictures/img1.png" width= "25%" alt="Description of Image"> 
 
 
 FloraBot is an AI-powered agricultural robot designed to support intelligent, adaptive, and sustainable farming decisions. The system integrates **Computer Vision**, **Visual Language Models**, **Large Language Models**, and **Reinforcement Learning** to analyze plant conditions, navigate farms autonomously, and recommend optimal actions under uncertainty.
@@ -9,9 +9,9 @@ FloraBot is an AI-powered agricultural robot designed to support intelligent, ad
 
   
 <p align="center">
-  <img src="img2.png" width="22%" />
-  <img src="img3.png" width="22%" />
-  <img src="img4.png" width="26.8%"  />
+  <img src="Pictures/img2.png" width="22%" />
+  <img src="Pictures/img3.png" width="22%" />
+  <img src="Pictures/img4.png" width="26.8%"  />
 
   
 </p>
